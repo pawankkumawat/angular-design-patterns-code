@@ -1,0 +1,32 @@
+<div class="app-container" [class.is-mobile]="isMobile()">
+  <mat-toolbar color="primary" class="header">
+    <button mat-icon-button (click)="snav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <h1 class="app-name">Angular Design Patterns</h1>
+    <span class="spacer"></span>
+    <!-- <app-logout></app-logout> -->
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container" [style.marginTop.px]="isMobile() ? 56 : 0" autosize>
+    <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'" [fixedInViewport]="isMobile()"
+      fixedTopGap="56" class="sidenav">
+      <mat-nav-list>
+        <app-tree></app-tree>
+      </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <mat-card class="card">
+        <mat-card-header>
+          @if (routeData$ |async; as routeData) {
+            <mat-card-title>{{routeData.text}}</mat-card-title>
+          }
+          <mat-card-subtitle></mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <router-outlet></router-outlet>
+        </mat-card-content>
+      </mat-card>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

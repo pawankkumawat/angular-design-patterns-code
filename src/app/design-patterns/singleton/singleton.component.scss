@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+h1 {
+  margin-bottom: 16px;
+}
+
+::ng-deep .children-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+
+  > * {
+    flex: 1;
+  }
+}
+
+::ng-deep mat-card {
+  mat-card-actions {
+    display: flex;
+    gap: 8px;
+    padding: 8px 16px;
+  }
+}

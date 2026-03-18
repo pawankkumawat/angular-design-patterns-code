@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Detection Comparison</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .angular-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #dd0031, #c3002f);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .angular-badge svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .header-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .table-wrapper {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-weight: 600;
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th:first-child {
+      border-radius: 16px 0 0 0;
+    }
+
+    th:last-child {
+      border-radius: 0 16px 0 0;
+    }
+
+    th.zone-header {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+      color: #4ade80;
+    }
+
+    th.zoneless-header {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+      color: #c084fc;
+    }
+
+    td {
+      padding: 16px 24px;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .status-auto {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+    }
+
+    .status-manual {
+      background: rgba(251, 146, 60, 0.15);
+      color: #fb923c;
+    }
+
+    .status-works {
+      background: rgba(96, 165, 250, 0.15);
+      color: #60a5fa;
+    }
+
+    .icon {
+      font-size: 1rem;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+    }
+
+    .legend-dot.auto {
+      background: #4ade80;
+    }
+
+    .legend-dot.manual {
+      background: #fb923c;
+    }
+
+    .legend-dot.works {
+      background: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <div class="angular-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L2 7l1.5 12.5L12 22l8.5-2.5L22 7l-10-5zm0 2.25l7.5 3.75-1.25 10L12 20l-6.25-2L4.5 8l7.5-3.75z"/>
+          <path d="M12 5.5l-5.5 11h2l1.1-2.75h4.8l1.1 2.75h2L12 5.5zm0 3.75l1.65 4.25h-3.3L12 9.25z"/>
+        </svg>
+        Angular Change Detection
+      </div>
+      <h1>What Triggers Change Detection?</h1>
+      <p class="subtitle">Zone.js Mode vs Zoneless Mode Comparison</p>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Trigger</th>
+            <th class="zone-header">Zone.js Mode</th>
+            <th class="zoneless-header">Zoneless Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DOM events (click, input)</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+          </tr>
+          <tr>
+            <td>setTimeout / setInterval</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-manual"><span class="icon">⚠️</span> Manual</span></td>
+          </tr>
+          <tr>
+            <td>HTTP responses</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-manual"><span class="icon">⚠️</span> Manual</span></td>
+          </tr>
+          <tr>
+            <td>Promises</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-manual"><span class="icon">⚠️</span> Manual</span></td>
+          </tr>
+          <tr>
+            <td>Signal updates</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+          </tr>
+          <tr>
+            <td>markForCheck()</td>
+            <td><span class="status status-works"><span class="icon">✓</span> Works</span></td>
+            <td><span class="status status-works"><span class="icon">✓</span> Works</span></td>
+          </tr>
+          <tr>
+            <td>Observable + async pipe</td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+            <td><span class="status status-auto"><span class="icon">✅</span> Auto</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot auto"></div>
+        <span>Auto - Triggers automatically</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot manual"></div>
+        <span>Manual - Requires explicit trigger</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot works"></div>
+        <span>Works - Available when needed</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

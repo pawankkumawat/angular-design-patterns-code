@@ -1,0 +1,50 @@
+import { Routes } from '@angular/router';
+import { CustomerFooterComponent } from './component-design/customer-footer/customer-footer.component';
+import { VehicleFooterComponent } from './component-design/vehicle-footer/vehicle-footer.component';
+import { LoginComponent } from './login/login.component';
+import { BridgeComponent } from './design-patterns/bridge/bridge.component';
+import { SingletonComponent } from './design-patterns/singleton/singleton.component';
+import { CounterService } from './design-patterns/singleton/counter.service';
+import { AdapterComponent } from './design-patterns/adapter/adapter.component';
+import { SimpleFactoryComponent } from './design-patterns/simple-factory/simple-factory.component';
+
+export const routeslist: Routes = [
+
+  {
+    path: '',
+    component: LoginComponent,
+  },
+  {
+    path: 'login',
+    component: LoginComponent,
+  },
+  {
+    path: 'bridge',
+    component: BridgeComponent,
+    data: { headerText: 'Bridge Pattern' },
+  },
+  {
+    path: 'custfoot',
+    component: CustomerFooterComponent,
+  },
+  {
+    path: 'vehclefoot',
+    component: VehicleFooterComponent,
+  },
+  {
+    path: 'singleton',
+    component: SingletonComponent,
+    data: { headerText: 'Singleton Pattern' },
+    providers: [CounterService],
+  },
+  {
+    path: 'adapter',
+    component: AdapterComponent,
+    data: { headerText: 'Adapter Pattern' },
+  },
+  {
+    path: 'simple-factory',
+    component: SimpleFactoryComponent,
+    data: { headerText: 'Simple Factory Pattern' },
+  }
+];

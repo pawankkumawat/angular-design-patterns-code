@@ -1,0 +1,43 @@
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p>
+      <strong>How it works:</strong> A pure TypeScript singleton using a <code>private constructor</code>
+      and a <code>static getInstance()</code> method. No Angular DI involved. Both references below
+      call <code>ClassicSingleton.getInstance()</code> and receive the <strong>same</strong> object.
+    </p>
+    <p>
+      <strong>Why Angular DI is preferred:</strong> The classic pattern is hard to mock in tests,
+      cannot be tree-shaken, and doesn't integrate with Angular's injector hierarchy.
+    </p>
+  </mat-card-content>
+</mat-card>
+
+<div class="children-row">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Reference A</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Instance ID:</strong> {{ singletonA.instanceId }}</p>
+      <p><strong>Count:</strong> {{ singletonA.count() }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="singletonA.increment()">Increment</button>
+      <button mat-stroked-button (click)="singletonA.reset()">Reset</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Reference B</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Instance ID:</strong> {{ singletonB.instanceId }}</p>
+      <p><strong>Count:</strong> {{ singletonB.count() }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="singletonB.increment()">Increment</button>
+      <button mat-stroked-button (click)="singletonB.reset()">Reset</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

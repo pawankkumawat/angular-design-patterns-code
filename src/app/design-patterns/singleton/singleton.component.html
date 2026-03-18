@@ -1,0 +1,27 @@
+<h1>{{ headerText() || 'Singleton Design Pattern' }}</h1>
+
+<mat-tab-group>
+  <mat-tab label="providedIn: 'root'">
+    <ng-template matTabContent>
+      <app-case-root />
+    </ng-template>
+  </mat-tab>
+
+  <mat-tab label="Component-level providers">
+    <ng-template matTabContent>
+      <app-case-component />
+    </ng-template>
+  </mat-tab>
+
+  <mat-tab label="Route-level providers">
+    <ng-template matTabContent>
+      <app-case-route />
+    </ng-template>
+  </mat-tab>
+
+  <mat-tab label="Classic TS Singleton">
+    <ng-template matTabContent>
+      <app-case-classic />
+    </ng-template>
+  </mat-tab>
+</mat-tab-group>

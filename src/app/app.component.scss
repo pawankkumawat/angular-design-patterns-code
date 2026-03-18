@@ -1,0 +1,78 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .is-mobile .header {
+    position: fixed;
+    /* Make sure the toolbar will stay on top of the content as it scrolls past. */
+    z-index: 2;
+  }
+
+  h1.app-name {
+    margin-left: 8px;
+  }
+
+  .sidenav-container {
+    /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+    flex: 1;
+  }
+
+  .is-mobile .sidenav-container {
+    /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+    flex: 1 0 auto;
+  }
+
+  .main-content-cls{
+    margin: 50px;
+    padding: 50px;
+    height: 100%;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+  .mat-mdc-card-content:last-child{
+    padding-bottom: 0px;
+  }
+
+
+  .mdc-list {
+    margin: 0;
+    padding-right: 32px;
+  }
+
+  // Fix for mat-tree expansion not triggering sidenav content adjustment
+  .sidenav {
+    min-width: 200px;
+    max-width: 400px;
+    overflow-x: hidden;
+  }
+
+  ::ng-deep {
+    // Ensure the mat-tree nodes don't cause overflow issues
+    .mat-tree {
+      white-space: nowrap;
+      
+      .mat-tree-node {
+        min-height: 40px;
+      }
+    }
+
+    // Smooth transition for sidenav-content margin adjustment
+    .mat-drawer-content {
+      transition: margin-left 0.2s ease-in-out;
+    }
+
+    // Make sure the nav list accommodates tree expansion
+    .mat-mdc-nav-list {
+      padding-top: 8px;
+    }
+  }

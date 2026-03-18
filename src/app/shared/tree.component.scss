@@ -1,0 +1,13 @@
+// Style tree links to match theme
+a {
+  color: var(--mat-app-primary, #e91e63);
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+  
+  &:visited {
+    color: var(--mat-app-primary, #e91e63);
+  }
+}

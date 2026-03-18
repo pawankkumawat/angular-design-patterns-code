@@ -1,0 +1,86 @@
+<div style="padding: 20px;">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Stripe Legacy → PaymentProcessor Adapter</mat-card-title>
+      <mat-card-subtitle>
+        The legacy Stripe API uses <code>createCharge(tokenId, amountInSmallestUnit, currencyCode, metadata)</code> — 
+        the adapter translates our standard <code>processPayment(amount, currency, description)</code> call.
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div style="display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap;">
+        <mat-form-field appearance="outline">
+          <mat-label>Amount ($)</mat-label>
+          <input matInput type="number" [(ngModel)]="amount" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Currency</mat-label>
+          <input matInput [(ngModel)]="currency" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <input matInput [(ngModel)]="description" />
+        </mat-form-field>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+        <button mat-raised-button color="primary" (click)="processPayment()">
+          Process Payment
+        </button>
+        @if (result()?.success) {
+          <button mat-raised-button color="warn" (click)="refundPayment()">
+            Refund Payment
+          </button>
+        }
+      </div>
+
+      @if (result(); as r) {
+        <mat-card [style.background]="r.success ? '#e8f5e9' : '#ffebee'" style="margin-bottom: 16px;">
+          <mat-card-header>
+            <mat-card-title>Payment {{ r.success ? 'Successful' : 'Failed' }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Transaction ID:</strong> {{ r.transactionId }}</p>
+            <p><strong>Message:</strong> {{ r.message }}</p>
+            <p><strong>Adapted From:</strong> {{ r.adaptedFrom }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Adapter Translation Logs</mat-panel-title>
+            <mat-panel-description>See how the adapter translated the call</mat-panel-description>
+          </mat-expansion-panel-header>
+          <div style="font-family: monospace; font-size: 13px; line-height: 1.8;">
+            @for (log of r.logs; track log) {
+              <div>{{ log }}</div>
+            }
+          </div>
+        </mat-expansion-panel>
+      }
+
+      @if (refundResult(); as rr) {
+        <mat-card [style.background]="rr.success ? '#fff3e0' : '#ffebee'" style="margin-top: 16px;">
+          <mat-card-header>
+            <mat-card-title>Refund {{ rr.success ? 'Successful' : 'Failed' }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Refund ID:</strong> {{ rr.transactionId }}</p>
+            <p><strong>Message:</strong> {{ rr.message }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-expansion-panel style="margin-top: 8px;">
+          <mat-expansion-panel-header>
+            <mat-panel-title>Refund Adapter Logs</mat-panel-title>
+          </mat-expansion-panel-header>
+          <div style="font-family: monospace; font-size: 13px; line-height: 1.8;">
+            @for (log of rr.logs; track log) {
+              <div>{{ log }}</div>
+            }
+          </div>
+        </mat-expansion-panel>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

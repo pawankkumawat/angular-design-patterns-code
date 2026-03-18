@@ -1,0 +1,25 @@
+<h1>{{ headerText() || 'Adapter Design Pattern' }}</h1>
+
+<p style="margin: 0 0 20px 0; color: #555; font-size: 15px;">
+  The <strong>Adapter Pattern</strong> converts the interface of a class into another interface that clients expect.
+  Below, three different payment gateways (PayPal, Stripe, Razorpay) each have their own incompatible APIs.
+  The adapters wrap each legacy service so they all conform to a single <code>PaymentProcessor</code> interface.
+</p>
+
+<mat-tab-group>
+  <mat-tab label="PayPal Adapter">
+    <ng-template matTabContent>
+      <app-paypal-adapter></app-paypal-adapter>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="Stripe Adapter">
+    <ng-template matTabContent>
+      <app-stripe-adapter></app-stripe-adapter>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="Razorpay Adapter">
+    <ng-template matTabContent>
+      <app-razorpay-adapter></app-razorpay-adapter>
+    </ng-template>
+  </mat-tab>
+</mat-tab-group>

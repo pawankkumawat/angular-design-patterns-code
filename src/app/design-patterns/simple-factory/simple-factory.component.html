@@ -1,0 +1,145 @@
+<h1>{{ headerText() || 'Simple Factory Design Pattern' }}</h1>
+
+<p class="description">
+  The <strong>Simple Factory</strong> encapsulates object creation logic in one place.
+  Select a payment method below — the factory creates the correct adapter instance at runtime.
+  The client code never uses <code>new</code> directly; it delegates to
+  <code>PaymentProcessorFactory.create(method)</code>.
+</p>
+
+<!-- ───────── STEP 1: Select Payment Method (Radio Buttons) ───────── -->
+<mat-card class="selection-card">
+  <mat-card-header>
+    <mat-card-title>Step 1 — Select Payment Gateway</mat-card-title>
+    <mat-card-subtitle>The factory will create the appropriate adapter based on your choice</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-radio-group
+      [value]="selectedMethod()"
+      (change)="onMethodChange($event.value)"
+      class="radio-group">
+
+      <mat-radio-button value="paypal" color="primary" class="radio-option paypal">
+        <span class="radio-label">PayPal</span>
+        <span class="radio-hint">Legacy API → PayPalAdapter</span>
+      </mat-radio-button>
+
+      <mat-radio-button value="stripe" color="primary" class="radio-option stripe">
+        <span class="radio-label">Stripe</span>
+        <span class="radio-hint">Legacy API → StripeAdapter</span>
+      </mat-radio-button>
+
+      <mat-radio-button value="razorpay" color="primary" class="radio-option razorpay">
+        <span class="radio-label">Razorpay</span>
+        <span class="radio-hint">API → RazorpayAdapter</span>
+      </mat-radio-button>
+
+    </mat-radio-group>
+
+    <div class="active-badge">
+      Active Processor: <strong>{{ activeProcessorName() }}</strong>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<!-- ───────── Factory Creation Log ───────── -->
+@if (factoryLog().length) {
+  <mat-expansion-panel class="factory-log-panel">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Factory Creation Log</mat-panel-title>
+      <mat-panel-description>How the factory created the adapter</mat-panel-description>
+    </mat-expansion-panel-header>
+    <div class="log-container">
+      @for (log of factoryLog(); track log) {
+        <div class="log-line">{{ log }}</div>
+      }
+    </div>
+  </mat-expansion-panel>
+}
+
+<!-- ───────── STEP 2: Payment Form ───────── -->
+<mat-card class="payment-card">
+  <mat-card-header>
+    <mat-card-title>Step 2 — Process Payment</mat-card-title>
+    <mat-card-subtitle>
+      Using <code>{{ activeProcessorName() }}</code> created by the factory
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Amount ($)</mat-label>
+        <input matInput type="number" [(ngModel)]="amount" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Currency</mat-label>
+        <input matInput [(ngModel)]="currency" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <input matInput [(ngModel)]="description" />
+      </mat-form-field>
+    </div>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" (click)="processPayment()">
+        Process Payment
+      </button>
+      @if (result()?.success) {
+        <button mat-raised-button color="warn" (click)="refundPayment()">
+          Refund Payment
+        </button>
+      }
+    </div>
+
+    <!-- Payment Result -->
+    @if (result(); as r) {
+      <mat-card class="result-card" [class.success]="r.success" [class.failure]="!r.success">
+        <mat-card-header>
+          <mat-card-title>Payment {{ r.success ? 'Successful' : 'Failed' }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>Transaction ID:</strong> {{ r.transactionId }}</p>
+          <p><strong>Message:</strong> {{ r.message }}</p>
+          <p><strong>Adapted From:</strong> {{ r.adaptedFrom }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-expansion-panel class="adapter-log-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Adapter Translation Logs</mat-panel-title>
+          <mat-panel-description>How {{ activeProcessorName() }} translated the call</mat-panel-description>
+        </mat-expansion-panel-header>
+        <div class="log-container">
+          @for (log of r.logs; track log) {
+            <div class="log-line">{{ log }}</div>
+          }
+        </div>
+      </mat-expansion-panel>
+    }
+
+    <!-- Refund Result -->
+    @if (refundResult(); as rr) {
+      <mat-card class="result-card refund" [class.success]="rr.success" [class.failure]="!rr.success">
+        <mat-card-header>
+          <mat-card-title>Refund {{ rr.success ? 'Successful' : 'Failed' }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>Refund ID:</strong> {{ rr.transactionId }}</p>
+          <p><strong>Message:</strong> {{ rr.message }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-expansion-panel class="adapter-log-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Refund Adapter Logs</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="log-container">
+          @for (log of rr.logs; track log) {
+            <div class="log-line">{{ log }}</div>
+          }
+        </div>
+      </mat-expansion-panel>
+    }
+  </mat-card-content>
+</mat-card>

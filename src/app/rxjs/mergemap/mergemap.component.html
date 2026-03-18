@@ -1,0 +1,8 @@
+
+@if (images$ | async; as images) {
+  @for (image of images; track image) {
+    <img src="image.url" alt="No image"><br>
+  }
+} @else {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}

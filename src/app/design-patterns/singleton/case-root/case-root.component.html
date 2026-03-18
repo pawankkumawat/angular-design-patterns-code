@@ -1,0 +1,15 @@
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p>
+      <strong>How it works:</strong> The <code>CounterService</code> is registered with
+      <code>providedIn: 'root'</code>. Angular's root injector creates a single instance
+      shared across the entire application. Both children below receive the <strong>same</strong> instance.
+    </p>
+    <p>Click "Increment" in either child — both counters update together because they share one service instance.</p>
+  </mat-card-content>
+</mat-card>
+
+<div class="children-row">
+  <app-child-a label="Child A" />
+  <app-child-b label="Child B" />
+</div>

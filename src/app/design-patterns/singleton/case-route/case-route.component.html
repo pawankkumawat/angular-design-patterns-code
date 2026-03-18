@@ -1,0 +1,19 @@
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p>
+      <strong>How it works:</strong> The <code>CounterService</code> is provided at the
+      <strong>route level</strong> using the route's <code>providers</code> array in <code>app-routing.ts</code>.
+      Angular creates an <code>EnvironmentInjector</code> for this route, giving all components
+      under this route a shared instance — scoped to the route, not the entire app.
+    </p>
+    <p>
+      Both children share the <strong>same</strong> route-scoped instance (same ID, same counter).
+      But this instance is <strong>different</strong> from the root-level singleton shown in Tab 1.
+    </p>
+  </mat-card-content>
+</mat-card>
+
+<div class="children-row">
+  <app-child-a label="Child A (route-scoped)" />
+  <app-child-b label="Child B (route-scoped)" />
+</div>

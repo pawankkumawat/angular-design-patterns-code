@@ -1,0 +1,15 @@
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p>
+      <strong>How it works:</strong> Each child component lists <code>CounterService</code> in its own
+      <code>providers</code> array. This overrides the root-level singleton and creates a
+      <strong>new instance per component</strong>.
+    </p>
+    <p>Click "Increment" in one child — only that child's counter updates. The instance IDs are <strong>different</strong>.</p>
+  </mat-card-content>
+</mat-card>
+
+<div class="children-row">
+  <app-child-own-instance label="Child A (own provider)" />
+  <app-child-own-instance label="Child B (own provider)" />
+</div>
