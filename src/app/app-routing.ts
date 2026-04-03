@@ -7,6 +7,7 @@ import { SingletonComponent } from './design-patterns/singleton/singleton.compon
 import { CounterService } from './design-patterns/singleton/counter.service';
 import { AdapterComponent } from './design-patterns/adapter/adapter.component';
 import { SimpleFactoryComponent } from './design-patterns/simple-factory/simple-factory.component';
+import { SimpleFactoryServiceComponent } from './design-patterns/simple-factory-service/simple-factory-service.component';
 
 export const routeslist: Routes = [
 
@@ -46,5 +47,10 @@ export const routeslist: Routes = [
     path: 'simple-factory',
     component: SimpleFactoryComponent,
     data: { headerText: 'Simple Factory Pattern' },
+  },
+  {
+    path: 'simple-factory-service',
+    component: SimpleFactoryServiceComponent,
+    data: { headerText: 'Simple Factory + DI (InjectionToken)' },
   }
 ];

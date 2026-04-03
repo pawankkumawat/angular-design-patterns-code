@@ -1,3 +1,5 @@
+import { Injectable } from '@angular/core';
+
 // ==========================================
 // TARGET INTERFACE - What our application expects
 // ==========================================
@@ -89,6 +91,7 @@ export class RazorpayService {
 // ==========================================
 // ADAPTER 1 - Adapts PayPal legacy to PaymentProcessor
 // ==========================================
+@Injectable()
 export class PayPalAdapter implements PaymentProcessor {
   private legacyService = new PayPalLegacyService();
 
@@ -143,6 +146,7 @@ export class PayPalAdapter implements PaymentProcessor {
 // ==========================================
 // ADAPTER 2 - Adapts Stripe legacy to PaymentProcessor
 // ==========================================
+@Injectable()
 export class StripeAdapter implements PaymentProcessor {
   private legacyService = new StripeLegacyService();
 
@@ -198,6 +202,7 @@ export class StripeAdapter implements PaymentProcessor {
 // ==========================================
 // ADAPTER 3 - Adapts Razorpay to PaymentProcessor
 // ==========================================
+@Injectable()
 export class RazorpayAdapter implements PaymentProcessor {
   private legacyService = new RazorpayService();
 
