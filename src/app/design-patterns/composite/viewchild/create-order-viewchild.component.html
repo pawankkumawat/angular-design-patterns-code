@@ -1,0 +1,21 @@
+<p class="hint">
+  Parent holds <code>viewChild.required(...)</code> signal queries for each section.
+  On Save it builds the payload. Adding a section means updating the
+  template <em>and</em> the parent TypeScript.
+</p>
+
+<div class="create-order">
+  <app-vc-customer />
+  <app-vc-vehicle />
+  <app-vc-order />
+
+  <div class="actions">
+    <button mat-flat-button color="primary" type="button" (click)="save()">
+      Save order
+    </button>
+  </div>
+
+  @if (payload(); as data) {
+    <pre class="payload">{{ data | json }}</pre>
+  }
+</div>

@@ -8,21 +8,12 @@ export abstract class Strategy {
   providedIn: 'any',
 })
 export class StrategyWithCompression extends Strategy {
-  constructor() {
-    super();
-  }
   processFiles(filesArray: File[]): void {
     console.log('Processing with Compression');
   }
 }
 
-@Injectable({
-  providedIn: 'any',
-})
 export class StrategyWithoutCompression extends Strategy {
-  constructor() {
-    super();
-  }
   processFiles(filesArray: File[]): void {
     console.log('Processing without Compression');
   }

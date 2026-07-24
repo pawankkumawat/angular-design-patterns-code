@@ -8,6 +8,8 @@ import { CounterService } from './design-patterns/singleton/counter.service';
 import { AdapterComponent } from './design-patterns/adapter/adapter.component';
 import { SimpleFactoryComponent } from './design-patterns/simple-factory/simple-factory.component';
 import { SimpleFactoryServiceComponent } from './design-patterns/simple-factory-service/simple-factory-service.component';
+import { StrategyComponent } from './design-patterns/strategy/strategy.component';
+import { CompositeComponent } from './design-patterns/composite/composite.component';
 
 export const routeslist: Routes = [
 
@@ -52,5 +54,15 @@ export const routeslist: Routes = [
     path: 'simple-factory-service',
     component: SimpleFactoryServiceComponent,
     data: { headerText: 'Simple Factory + DI (InjectionToken)' },
-  }
+  },
+  {
+    path: 'strategy',
+    component: StrategyComponent,
+    data: { headerText: 'Strategy Pattern' },
+  },
+  {
+    path: 'composite',
+    component: CompositeComponent,
+    data: { headerText: 'Composite Pattern' },
+  },
 ];

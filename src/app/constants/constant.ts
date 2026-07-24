@@ -84,6 +84,16 @@ export const Routes = [
         name: 'Simple Factory Service',
         value: 'simple-factory-service',
       },
+      {
+        text: 'Strategy Pattern',
+        name: 'Strategy Pattern',
+        value: 'strategy',
+      },
+      {
+        text: 'Composite Pattern',
+        name: 'Composite Pattern',
+        value: 'composite',
+      },
     ]
   },
 ];

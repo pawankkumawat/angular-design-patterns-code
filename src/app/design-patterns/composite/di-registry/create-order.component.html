@@ -1,0 +1,21 @@
+<p class="hint">
+  Each child provides <code>SECTION</code> with <code>useExisting</code>.
+  Parent uses <code>viewChildren(SECTION)</code> to collect them automatically —
+  no registry, no <code>register()</code>. Coordinator only builds the payload.
+</p>
+
+<div class="create-order">
+  <app-di-customer />
+  <app-di-vehicle />
+  <app-di-order />
+
+  <div class="actions">
+    <button mat-flat-button color="primary" type="button" (click)="save()">
+      Save order
+    </button>
+  </div>
+
+  @if (payload(); as data) {
+    <pre class="payload">{{ data | json }}</pre>
+  }
+</div>

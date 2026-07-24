@@ -1,0 +1,26 @@
+<h1>{{ headerText() || 'Composite Pattern' }}</h1>
+
+<p class="description">
+  The <strong>Composite</strong> pattern treats individual sections and a group of sections uniformly.
+  Here <code>app-create-order</code> is the composite root with three leaf sections
+  (customer, vehicle, order). Compare concrete <code>viewChild</code> queries with
+  token-based <code>viewChildren(SECTION)</code> + a coordinator (parent never names
+  customer/vehicle/order types in save).
+</p>
+
+<mat-tab-group>
+  <mat-tab label="ViewChild signals">
+    <ng-template matTabContent>
+      <div class="tab-body">
+        <app-create-order-viewchild />
+      </div>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="viewChildren(SECTION) + coordinator">
+    <ng-template matTabContent>
+      <div class="tab-body">
+        <app-create-order />
+      </div>
+    </ng-template>
+  </mat-tab>
+</mat-tab-group>
