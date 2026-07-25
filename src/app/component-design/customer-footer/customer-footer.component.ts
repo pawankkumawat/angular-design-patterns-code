@@ -13,14 +13,14 @@ import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-customer-footer',
-  imports: [CommonModule,CustomerComponent,AllMaterialModule],
+  imports: [CommonModule,CustomerComponent,AllMaterialModule, FooterComponent],
   templateUrl: './customer-footer.component.html',
   styleUrl: './customer-footer.component.scss',
   standalone:true,
-  // providers:[{
-  //   provide:FOOTER_TOKEN,
-  //   useExisting:CustomerFooterComponent
-  // }]
+  providers:[{
+    provide:FOOTER_TOKEN,
+    useExisting:CustomerFooterComponent
+  }]
 })
 export class CustomerFooterComponent implements IFooter {
 

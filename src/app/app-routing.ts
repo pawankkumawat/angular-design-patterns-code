@@ -3,6 +3,7 @@ import { CustomerFooterComponent } from './component-design/customer-footer/cust
 import { VehicleFooterComponent } from './component-design/vehicle-footer/vehicle-footer.component';
 import { LoginComponent } from './login/login.component';
 import { BridgeComponent } from './design-patterns/bridge/bridge.component';
+import { BridgeExtensionComponent } from './design-patterns/bridge-extension/bridge-extension.component';
 import { SingletonComponent } from './design-patterns/singleton/singleton.component';
 import { CounterService } from './design-patterns/singleton/counter.service';
 import { AdapterComponent } from './design-patterns/adapter/adapter.component';
@@ -25,6 +26,11 @@ export const routeslist: Routes = [
     path: 'bridge',
     component: BridgeComponent,
     data: { headerText: 'Bridge Pattern' },
+  },
+  {
+    path: 'bridge-extension',
+    component: BridgeExtensionComponent,
+    data: { headerText: 'Bridge Extension' },
   },
   {
     path: 'custfoot',

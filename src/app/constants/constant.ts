@@ -66,7 +66,12 @@ export const Routes = [
             text: 'Vehicle',
             name: 'Vehicle',
             value: 'vehclefoot',
-          }
+          },
+          {
+            text: 'Bridge Extension',
+            name: 'Bridge Extension',
+            value: 'bridge-extension',
+          },
         ]
       },
       {

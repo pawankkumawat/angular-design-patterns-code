@@ -13,14 +13,14 @@ import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-vehicle-footer',
-  imports: [CommonModule, VehicleComponent, AllMaterialModule],
+  imports: [CommonModule, VehicleComponent, AllMaterialModule, FooterComponent],
   templateUrl: './vehicle-footer.component.html',
   styleUrl: './vehicle-footer.component.scss',
   standalone: true,
-  // providers: [{
-  //   provide: FOOTER_TOKEN,
-  //   useExisting: VehicleFooterComponent
-  // }]
+  providers: [{
+    provide: FOOTER_TOKEN,
+    useExisting: VehicleFooterComponent
+  }]
 })
 export class VehicleFooterComponent implements IFooter {
 
