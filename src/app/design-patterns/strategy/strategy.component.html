@@ -1,16 +1,41 @@
-<h2>Strategy Pattern</h2>
-<mat-slide-toggle
-color="primary"
-[checked]="isChecked"
-(change)="toggleHandler($event.checked)"
->
-Compress Images
-</mat-slide-toggle>
+<h1>{{ headerText() || 'Strategy Pattern' }}</h1>
 
-<input  
-  type="file"
-  accept="image/*"
-  multiple=""
-  id="file"
-  (change)="uploadFile($event.target)"
-/>
+<p class="description">
+  The <strong>Strategy</strong> pattern lets you swap algorithms at runtime. Here, file processing uses either
+  <code>StrategyWithCompression</code> or <code>StrategyWithoutCompression</code>, resolved from Angular&rsquo;s injector
+  via a <code>Map</code> key. Toggle compression and upload images to run the active strategy.
+</p>
+
+<mat-card class="selection-card">
+  <mat-card-header>
+    <mat-card-title>Choose processing strategy</mat-card-title>
+    <mat-card-subtitle>Slide toggle switches the injected strategy implementation</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="toggle-row">
+      <mat-slide-toggle
+        color="primary"
+        [checked]="isChecked"
+        (change)="toggleHandler($event.checked)">
+        Compress images
+      </mat-slide-toggle>
+    </div>
+
+    <div class="active-badge">
+      Active strategy:
+      <strong>{{ isChecked ? 'With compression' : 'Without compression' }}</strong>
+    </div>
+
+    <div class="file-row">
+      <label class="file-label" for="strategy-file-input">Upload images</label>
+      <input
+        id="strategy-file-input"
+        class="file-input"
+        type="file"
+        accept="image/*"
+        multiple
+        (change)="uploadFile($event.target)" />
+      <span class="file-hint">Selected files are passed to <code>processFiles()</code> on the active strategy</span>
+    </div>
+  </mat-card-content>
+</mat-card>

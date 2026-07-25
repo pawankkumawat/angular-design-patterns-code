@@ -1,0 +1,17 @@
+<h1>{{ headerText() || 'Bridge Extension' }}</h1>
+
+<p class="description">
+  Same Bridge idea as the footer token: <code>FooterSample</code> only knows
+  <code>IFooterSample</code> via <code>FOOTER_SAMPLE_TOKEN</code>.
+  <code>CustomerSample</code> and <code>VehicleSample</code> each provide the token
+  with <code>useExisting</code>. Stepper: Customer → Vehicle.
+</p>
+
+<mat-stepper [linear]="false">
+  <mat-step label="Customer">
+    <app-customer-sample />
+  </mat-step>
+  <mat-step label="Vehicle">
+    <app-vehicle-sample />
+  </mat-step>
+</mat-stepper>

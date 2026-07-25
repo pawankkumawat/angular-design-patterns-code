@@ -66,7 +66,12 @@ export const Routes = [
             text: 'Vehicle',
             name: 'Vehicle',
             value: 'vehclefoot',
-          }
+          },
+          {
+            text: 'Bridge Extension',
+            name: 'Bridge Extension',
+            value: 'bridge-extension',
+          },
         ]
       },
       {
@@ -83,6 +88,16 @@ export const Routes = [
         text: 'Simple Factory Service',
         name: 'Simple Factory Service',
         value: 'simple-factory-service',
+      },
+      {
+        text: 'Strategy Pattern',
+        name: 'Strategy Pattern',
+        value: 'strategy',
+      },
+      {
+        text: 'Composite Pattern',
+        name: 'Composite Pattern',
+        value: 'composite',
       },
     ]
   },

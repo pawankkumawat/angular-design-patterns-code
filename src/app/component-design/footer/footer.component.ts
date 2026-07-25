@@ -18,14 +18,17 @@ export class FooterComponent {
   // @Output() onRefresh = new EventEmitter<string>();
   save() {
     // this.onSave.emit('save');
+    console.log('Footer save');
     this.comp.save();
   }
   discard() {
     // this.onDiscard.emit('discard');
+    console.log('Footer discard');
     this.comp.discard();
   }
   refresh() {
     // this.onRefresh.emit('refresh');
+    console.log('Footer refresh');
     this.comp.refresh();
   }
 
